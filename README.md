@@ -45,8 +45,11 @@ Invoking the TUI with just `gsus` should just print 'TUI not implemented yet'.
 
 ### v0.3.0
 
-Be able to authenticate to Google Drive, with support for `gsus ls`
-that prints the contents of the remote folder.
+Authenticate with Google Drive using `gsus login`.
+List files of remote folder with `gsus ls`.
+
+TUI for showing the current status, including daemon and auth status.  
+CTRL+C or esc to exit TUI.
 
 ### v0.4.0
 
