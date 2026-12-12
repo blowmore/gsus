@@ -1,8 +1,31 @@
 # gsus
 
-This project is a work-in-progress attempt to create a Google Drive sync client for Linux.
+`gsus` is a Google Drive sync service for Linux.
 
-The project is divided into two parts. A background daemon that does the work, and a user-facing application used to interface with it.
+It is a work in progress and not in a useful state.
+
+## Functionality
+
+While not yet implemented, these are the current end-goals of the project.
+
+- Two-way syncing.
+- Only local files; nothing on-demand.
+- Support for only one Google account.
+- Support for a single folder.
+- CLI and TUI client.
+
+## Architecture
+
+The project is divided into two applications, a background daemon and a user-facing client.
+
+The daemon is written in Go and is responsible for the majority of the work.
+- Google API calls
+- File tracking
+- Database management
+
+The client is written in C++ and is the intended way to interface with the daemon.
+- TUI interface
+- CLI interface
 
 ## Project plan
 
@@ -10,7 +33,33 @@ This details the order in which this project will be implemented.
 
 ### v0.2.0
 
-An implementation that can build and install a daemon and application, where the application supports `gsus -v` and `gsus --version` that simply replies with the revision string, and a `gsus echo <message>` that sends a command to the daemon that replies with the message.
+An implementation that can build and install a daemon and application,
+where the application supports `gsus -v` and `gsus --version` that
+simply replies with the version string, and a `gsus ping`
+that sends a ping to the daemon that responds with a pong.
+
+### v0.3.0
+
+Be able to authenticate to Google Drive, with support for `gsus ls`
+that prints the contents of the remote folder.
+
+### v0.4.0
+
+Support for `gsus down` which does a one-time write from remote to local.
+
+### v1.0.0
+
+One-way read-only service that automatically updates files to disk,
+and freely overwrites local changes to files, but does not delete extra files.
+
+### v1.1.0
+
+Locally changed files should not be automatically overwritten by the
+service. This should be tracked as a conflict which are shown with `gsus conflicts`.
+
+### v2.0.0
+
+All functionality.
 
 ## Installation
 
@@ -29,9 +78,15 @@ make gsus # Builds only application
 ### Installation
 
 ```
-sudo make install # Install both daemon and application
+make install # Install both daemon and application
 ```
 
 ## Usage
 
-The client is not implemented yet, so usage instructions are not available.
+### Daemon
+
+[How to enable/disable the service]
+
+### Client
+
+[CLI commands]
