@@ -9,8 +9,9 @@ the relevant supporting documents.
   with a reasonable provisional implementation.
 - Report conflicting guidance, self-contradictions, or broken documentation
   links in `inbox/`.
-- Do not push to a remote. Use task branches and worktrees; follow the
-  repository workflow.
+- Do not push to a remote. Work in the existing checkout and branch by
+  default. Use a task branch or worktree for concurrent or isolated work, or
+  when the user requests one; follow the repository workflow.
 - You may build with documented commands, but do not attempt to install this
   project or other software. Do not interact with the host outside this project
   without good reason and explicit permission.

@@ -1,5 +1,12 @@
 # Development workflow
 
+## Single-agent work
+
+- A single agent works in the existing checkout and branch by default.
+- Use a separate task branch or worktree when work needs isolation, when tasks
+  run concurrently, or when the user requests one.
+- Preserve unrelated changes already present in the checkout.
+
 ## Concurrent work and integration
 
 - Each concurrent task uses its own branch and Git worktree. Developers on
@@ -13,5 +20,5 @@
 - Unresolved inbox items do not block integration or human pushes.
 - A human controls pushes to the remote.
 
-Use Git's native worktree support rather than adding custom orchestration until
-the workflow demonstrates a need for it.
+When a separate worktree is needed, use Git's native support rather than
+adding custom orchestration until the workflow demonstrates a need for it.
