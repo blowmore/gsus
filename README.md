@@ -2,6 +2,9 @@
 
 `gsus` is a Google Drive sync service for Linux.
 
+Right now it aims to target just Ubuntu, but it is probably
+doable to support other systems.
+
 It is a work in progress and not in a useful state.
 
 ## Functionality
@@ -38,6 +41,8 @@ where the application supports `gsus -v` and `gsus --version` that
 simply replies with the version string, and a `gsus ping`
 that sends a ping to the daemon that responds with a pong.
 
+Invoking the TUI with just `gsus` should just print 'TUI not implemented yet'.
+
 ### v0.3.0
 
 Be able to authenticate to Google Drive, with support for `gsus ls`
@@ -65,11 +70,17 @@ All functionality.
 
 ### Dependencies
 
-None yet.
+On Ubuntu, install the build dependencies with:
+
+```sh
+sudo apt update
+sudo apt install golang-go build-essential pkg-config libsdbus-c++-dev
+```
+
 
 ### Build
 
-```
+```sh
 make # Builds both daemon and application
 make daemon # Builds only daemon
 make gsus # Builds only application
@@ -77,16 +88,20 @@ make gsus # Builds only application
 
 ### Installation
 
-```
-make install # Install both daemon and application
+The daemon is a systemd user service. Enabling it starts the service at login;
+sync itself is not enabled until configured.
+
+```sh
+make install # Install both daemon and client
+make enable # Enable at login and restart/start the user daemon now
+make disable # Stop the daemon and disable startup
 ```
 
 ## Usage
 
 ### Daemon
 
-[How to enable/disable the service]
-
 ### Client
 
-[CLI commands]
+- `gsus -v` or `gsus --version` prints the version string.
+- `gsus ping` sends a ping to the daemon and prints `pong`.

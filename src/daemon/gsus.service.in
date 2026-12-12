@@ -1,0 +1,13 @@
+[Unit]
+Description=gsus Google Drive sync daemon
+
+[Service]
+Type=simple
+ExecStart=@GSUSD_PATH@
+Restart=on-failure
+RestartSec=2s
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

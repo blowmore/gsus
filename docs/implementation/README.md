@@ -10,4 +10,5 @@ allowed.
 See [architecture](architecture.md) for the current component boundaries,
 technologies, and decisions that remain open.  
 See [support](support.md) for details on which systems the project
-should support.
+should support.  
+See [logging](logging.md) for details on logging.
