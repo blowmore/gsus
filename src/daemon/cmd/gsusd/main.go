@@ -25,14 +25,6 @@ var (
 	dbusContractBase64 string
 )
 
-type api struct{}
-
-func (api) Ping() (string, *dbus.Error) {
-	log.Printf("received D-Bus method %s.Ping", interfaceName)
-	log.Printf("replying to D-Bus method %s.Ping with pong", interfaceName)
-	return "pong", nil
-}
-
 func run(ctx context.Context) error {
 	conn, err := dbus.ConnectSessionBus()
 	if err != nil {
@@ -44,7 +36,9 @@ func run(ctx context.Context) error {
 	if err != nil {
 		return fmt.Errorf("decode the D-Bus contract: %w", err)
 	}
-	if err := conn.Export(api{}, objectPath, interfaceName); err != nil {
+	auth := newAuthManager(secretServiceTokenStore{})
+	service := &api{auth: auth, drive: &driveManager{auth: auth}}
+	if err := conn.Export(service, objectPath, interfaceName); err != nil {
 		return fmt.Errorf("export %s at %s: %w", interfaceName, objectPath, err)
 	}
 	if err := conn.Export(introspect.Introspectable(string(dbusContract)), objectPath, "org.freedesktop.DBus.Introspectable"); err != nil {

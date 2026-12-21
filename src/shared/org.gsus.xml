@@ -5,5 +5,17 @@
     <method name="Ping">
       <arg name="reply" type="s" direction="out"/>
     </method>
+    <method name="GetStatus">
+      <arg name="auth_status" type="s" direction="out"/>
+      <arg name="message" type="s" direction="out"/>
+    </method>
+    <method name="BeginLogin">
+      <arg name="authorization_url" type="s" direction="out"/>
+    </method>
+    <method name="CancelLogin"/>
+    <method name="Logout"/>
+    <method name="ListRootFiles">
+      <arg name="names" type="as" direction="out"/>
+    </method>
   </interface>
 </node>

@@ -100,6 +100,61 @@ make enable # Enable at login and restart/start the user daemon now
 make disable # Stop the daemon and disable startup
 ```
 
+### Google OAuth credentials for development
+
+`gsus login` uses a Google OAuth Desktop app client ID. To create one for local
+development:
+
+1. In the [Google Cloud Console](https://console.cloud.google.com/), create or
+   select a project, open **APIs & Services > Library**, find **Google Drive
+   API**, and enable it.
+2. Open **Google Auth Platform** and complete the required app and contact
+   details. Set **Audience** to **External** and keep the publishing status at
+   **Testing**. Add the Google account you will sign in with to **Test users**.
+3. Under **Data Access**, add the scope
+   `https://www.googleapis.com/auth/drive.metadata.readonly`.
+4. Under **Clients**, create an OAuth client with application type **Desktop
+   app**. Copy its client ID.
+5. Save the client ID in `~/.gsus/config.json`:
+
+   ```sh
+   mkdir -p ~/.gsus
+   cat > ~/.gsus/config.json <<'EOF'
+   {
+     "google_oauth_client_id": "YOUR_DESKTOP_CLIENT_ID"
+   }
+   EOF
+   ```
+
+   Replace `YOUR_DESKTOP_CLIENT_ID` with the value you copied. The client ID
+   identifies the app; it is not a secret, and gsus does not need the client
+   secret. Keep OAuth tokens out of this file: after sign-in, gsus stores them
+   in your system keyring through Secret Service, which must be available in
+   the user's session.
+6. Start the user daemon if it is not running, then sign in and list Drive's
+   root files:
+
+   ```sh
+   systemctl --user start gsus.service
+   gsus login
+   gsus ls
+   ```
+
+   Run `gsus logout` to remove the saved authorization and request revocation
+   from Google.
+
+While the app is in Testing, only accounts listed as test users can authorize
+it, and Google expires the authorization after seven days; run `gsus login`
+again when that happens. Google also shows an unverified-app warning. Confirm
+the app name matches your development project, then use **Advanced** to
+continue to the app. The requested Drive metadata scope is
+[restricted](https://developers.google.com/workspace/drive/api/guides/api-specific-auth);
+this setup is for development with your own test account. Publishing gsus for
+general use will require completing Google's applicable OAuth verification for
+the scope. See Google's guides to [desktop OAuth clients](https://developers.google.com/identity/protocols/oauth2/native-app),
+[Drive API setup](https://developers.google.com/workspace/drive/api/quickstart/go),
+and [testing status and test users](https://support.google.com/cloud/answer/15549945?hl=en).
+
 ## Usage
 
 ### Daemon
